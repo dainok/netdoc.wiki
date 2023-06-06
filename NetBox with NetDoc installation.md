@@ -1,0 +1,156 @@
+The installation of NetBox is covered in the official [documentation](https://docs.netbox.dev/en/stable/installation/
+ "NetBox Documentation"). The following paragraphs provide a summary of the installation process for NetBox with FWAdmin on Ubuntu Linux 22.04.
+
+## Prerequisites
+
+To ensure the proper functioning of NetBox, you need to install some additional packages:
+
+~~~
+sudo apt install -y apache2 python3 python3-pip python3-venv python3-dev build-essential libxml2-dev libxslt1-dev libffi-dev libpq-dev libssl-dev zlib1g-dev postgresql redis
+~~~
+
+NetBox will run as the `netbox` user and will be installed in the `/opt` directory:
+
+~~~
+sudo useradd -M -U -d /opt/netbox netbox
+~~~
+
+Download the NetBox sources from GitHub and adjust the permissions:
+
+~~~
+sudo git clone -b v3.4.10 https://github.com/netbox-community/netbox /opt/netbox
+sudo chown netbox:netbox /opt/netbox/ -R
+sudo find /opt/netbox/netbox/static/ -type f -exec chmod a+r {} \;
+sudo find /opt/netbox/ -type d -exec chmod a+xr {} \;
+~~~
+
+Optionally, you can choose a different [NetBox release](https://github.com/netbox-community/netbox/tags "NetBox releases").
+
+Download also NTC templates:
+
+~~~
+sudo git clone --depth=1 https://github.com/networktocode/ntc-templates /opt/ntc
+-templates
+sudo chown netbox:netbox /opt/ntc-templates -R
+~~~
+
+## Creating the NetBox database
+
+NetBox uses PostgreSQL as the database backend. Execute the following commands:
+
+~~~
+sudo -u postgres psql
+create database netbox;
+create user netbox with password '0123456789abcdef';
+grant all privileges on database netbox to netbox;
+~~~
+
+Remember to replace the password with a strong one.
+
+## Configuring NetBox
+
+The following commands perform the configuration steps for NetBox:
+
+* Clone the NetBox default configuration.
+* Create a self-signed certificate.
+* Configure Apache as a reverse proxy and Gunicorn.
+
+~~~
+sudo -u netbox cp -a /opt/netbox/netbox/netbox/configuration_example.py /opt/netbox/netbox/netbox/configuration.py
+sudo -u netbox cp /opt/netbox/contrib/gunicorn.py /opt/netbox/gunicorn.py
+sudo -u netbox chmod 600 /opt/netbox/netbox/netbox/configuration.py
+sudo openssl req -x509 -newkey rsa:4096 -keyout /etc/ssl/private/netbox.key -nodes -out /etc/ssl/certs/netbox.crt -sha256 -days 3650
+sudo cp /opt/netbox/contrib/apache.conf /etc/apache2/sites-available/001-netbox.conf
+sudo a2enmod proxy ssl headers proxy_http
+sudo a2dissite 000-default
+sudo a2ensite 001-netbox
+~~~
+
+Edit the configuration file (`configuration.py`) as follows:
+
+~~~
+ALLOWED_HOSTS = ['*']
+DEBUG = False     # True for developers
+DEVELOPER = False # True for developers
+DATABASE = {
+    'NAME': 'netbox',
+    'USER': 'netbox',
+    'PASSWORD': '0123456789abcdef',
+    'HOST': 'localhost',
+    'PORT': '',
+    'CONN_MAX_AGE': 300,
+}
+REDIS = {
+    'tasks': {
+        'HOST': 'localhost',
+        'PORT': 6379,
+        'PASSWORD': '',
+        'DATABASE': 0,
+        'SSL': False,
+    },
+    'caching': {
+        'HOST': 'localhost',
+        'PORT': 6379,
+        'PASSWORD': '',
+        'DATABASE': 1,
+        'SSL': False,
+    }
+}
+PLUGINS = ['netdoc']
+PLUGINS_CONFIG = {
+    'netdoc': {
+        # 'MAX_INGESTED_LOGS': 50,
+        'NTC_TEMPLATES_DIR': '/opt/ntc-templates/ntc_templates/templates',
+        # 'NORNIR_LOG': f'{settings.BASE_DIR}/nornir.log',
+        # 'NORNIR_TIMEOUT': 300,
+        # 'NORNIR_SKIP_LIST': [],
+        # 'RAISE_ON_CDP_FAIL': True,
+        # 'RAISE_ON_LLDP_FAIL': True,
+    },
+}
+RQ_DEFAULT_TIMEOUT = 600
+SECRET_KEY = '01234567890123456789012345678901234567890123456789'
+~~~
+
+Make sure to:
+
+* Set a strong password for PostgreSQL.
+* Use a random secret key.
+* Secure the Redis configuration.
+* Set `NTC_TEMPLATES_DIR` pointing NTC templates.
+
+Optionally, you can:
+
+* Limit the allowed hosts.
+* Increase how many logs are ingester per time (`MAX_INGESTED_LOGS`).
+* Change where nornir store logs (`NORNIR_LOG`).
+* Increase nornir timeout (`NORNIR_TIMEOUT`).
+* Define wich command should be skipped (`NORNIR_SKIP_LIST`).
+* Skip exception on CDP discovery (`RAISE_ON_CDP_FAIL`).
+* Skip exception on LLDP discovery (`RAISE_ON_LLDP_FAIL`).
+
+Finally, upgrade the NetBox environment, including NetDoc:
+
+~~~
+sudo -u netbox echo netdoc >> /opt/netbox/local_requirements.txt
+sudo -u netbox /opt/netbox/upgrade.sh
+~~~
+
+## Creation of the initial administrative user
+
+Prior to starting NetBox, it is necessary to generate the initial administrative user account:
+
+~~~
+sudo -u netbox /opt/netbox/venv/bin/python3 /opt/netbox/netbox/manage.py createsuperuser
+~~~
+
+## Starting NetBox
+
+Start NetBox and set the services to start during boot:
+
+~~~
+sudo cp -v /opt/netbox/contrib/*.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable netbox netbox-rq apache2
+sudo systemctl start netbox netbox-rq apache2
+~~~
