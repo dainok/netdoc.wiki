@@ -154,3 +154,39 @@ sudo systemctl daemon-reload
 sudo systemctl enable netbox netbox-rq apache2
 sudo systemctl start netbox netbox-rq apache2
 ~~~
+
+## Installing using Docker compose
+
+NetDoc can also be installed using Docker Compose. To begin, clone the official repository and refer to the [documentation](https://github.com/netbox-community/netbox-docker/wiki/Using-Netbox-Plugins "Using Netbox Plugins"):
+
+~~~
+git clone https://github.com/netbox-community/netbox-docker
+~~~
+
+Make the necessary adjustments to the following files:
+
+* `configuration/configuration.py`
+* `env/netbox.env`
+* `Dockerfile-Plugins`
+* `plugin_requirements.txt`
+
+You can find [example configuration files in the NetDoc repository](https://github.com/dainok/netdoc/tree/master/docker "NetDoc example configuration files for Docker compose").
+
+Once the files have been adjusted, proceed to build the containers:
+
+~~~
+docker-compose build --no-cache
+~~~
+
+Afterward, start the containers:
+
+~~~
+docker-compose up -d
+~~~
+
+To check for any errors, monitor the output using the following command:
+
+~~~
+docker-compose logs -t -f
+~~~
+
