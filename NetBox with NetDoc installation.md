@@ -190,3 +190,27 @@ To check for any errors, monitor the output using the following command:
 docker-compose logs -t -f
 ~~~
 
+In case of permission denied errors, fix the permissions of Docker volumes:
+
+~~~
+docker volume inspect netbox-docker_netbox-scripts-files netbox-docker_netbox-reports-files | grep Mountpoint
+        "Mountpoint": "/var/lib/docker/volumes/netbox-docker_netbox-scripts-files/_data",
+        "Mountpoint": "/var/lib/docker/volumes/netbox-docker_netbox-reports-files/_data",
+chown 101:0 -R /var/lib/docker/volumes/netbox-docker_netbox-scripts-files/_data /var/lib/docker/volumes/netbox-docker_netbox-reports-files/_data
+~~~
+
+Within containers, files must be owned by `init:root`:
+
+~~~
+docker exec netbox-docker_netbox_1 ls -l /opt/netbox/netbox/scripts /opt/netbox/netbox/reports
+/opt/netbox/netbox/reports:
+total 8
+-rw-r--r-- 1 unit root 5880 Jun 12 06:50 NetDoc.py
+-rw-r--r-- 1 unit root    0 Apr 27 16:05 __init__.py
+
+/opt/netbox/netbox/scripts:
+total 20
+-rw-r--r-- 1 unit root 13852 Jun 12 06:50 NetDoc.py
+-rw-r--r-- 1 unit root     0 Apr 27 16:05 __init__.py
+drwxrwxr-x 2 unit root  4096 Jun 12 06:50 __pycache__
+~~~
