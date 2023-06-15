@@ -61,7 +61,7 @@ Once the ingestion phase is complete, all relevant data should be successfully i
 * Parsed: only success logs are parsed using different frameworks like NTC Templates. Parsing is controlled by the respective [parse method](https://github.com/dainok/netdoc/blob/master/netdoc/models.py#L355 "NetDoc models").
 * Ingested: parsed logs are ingested into NetBox. Ingestion is controlled by the [ingestion scripts](https://github.com/dainok/netdoc/tree/master/netdoc/ingestors "NetDoc ingestors").
 
-![Discovery logs](files/netdoc-discoverylogs-list.png "Discovery logs")
+![Discovery logs](files/netdoc-discoverylog-list.png "Discovery logs")
 
 ## Discoverable
 
