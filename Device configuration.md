@@ -1,8 +1,8 @@
-NetDoc needs to login with read only privileges to discoverable devices. This chapter describe how to configure a minimal access to supported devices.
+NetDoc requires login credentials with read-only privileges to access discoverable devices. This chapter provides instructions on how to configure minimal access to supported devices.
 
 ## Cisco IOS and IOX XE
 
-NetDoc access to Cisco IOS and IOS XE devices via SSH using username and password.
+NetDoc utilizes SSH to establish connections with Cisco IOS and IOS XE devices. The login is performed using a username and password.
 
 ~~~
 hostname switch1
@@ -14,10 +14,10 @@ line vty 0 4
  transport input ssh
 ~~~
 
-Security notes:
+Security considerations:
 
-* Read-only users are not able to read running config. Maximum privileges are required.
-* AAA new model should be used in production environments.
+* Users with read-only privileges do not have the capability to view the running configuration. Higher privileges are necessary for such access.
+* In production environments, it is recommended to implement the AAA new model.
 
 ## Cisco NXOS
 

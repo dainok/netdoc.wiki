@@ -1,8 +1,8 @@
-In this page are reported the errors you can encouter while using NetDoc.
+On this chapter, you will find a compilation of errors that may occur while using NetDoc.
 
 ## NetDoc.Ingest status Errored
 
-Ingestion can fail if an unknown situation is encountered by NetDoc. Go to Other -> Jobs and check if any `NetDoc.Ingest` has failed.
+The ingestion process may fail if NetDoc encounters an unknown situation. To investigate, navigate to `Other` -> `Jobs` and check if any `NetDoc.Ingest` job has failed.
 
 Example:
 
@@ -10,7 +10,7 @@ Example:
 |32|Info|Ingesting log 255 with command show interfaces switchport on device 172.25.82.48 via netmiko_cisco_ios|
 |33|Failure|An exception occurred: ValueError: Invalid interface mode ??? (10)|
 
-In the above error the log `255` is failing because `???` is an invalid interface mode. Check this page for additional info.
+In the above error, the log `255` fails because `???` represents an invalid interface mode. For further information, refer to this page.
 
 ## Nornir inventory is empty
 
@@ -18,9 +18,9 @@ In the above error the log `255` is failing because `???` is an invalid interfac
 Nornir inventory is empty
 ~~~
 
-Your Nornir inventory does not contains Discoverable devices.
+The Nornir inventory does not contain any discoverable devices.
 
-Go to `NetDoc` -> `Discoverables` and be sure the devices you want to ingest are configured with `discoverable = True`.
+To resolve this, go to `NetDoc` -> `Discoverables` and ensure that the desired devices are configured with `discoverable = True`.
 
 ## Invalid interface mode
 
@@ -41,7 +41,7 @@ Traceback (most recent call last):
 ValueError: Invalid interface mode ??? (10)
 ~~~|
 
-Interface mode is parsed by normalize_interface_mode(). Open an [issue on NetDoc](https://github.com/dainok/netdoc/issues "NetDoc issues") attaching the log.
+The interface mode is processed by `normalize_interface_mode()`. To address this issue, open an [issue on NetDoc](https://github.com/dainok/netdoc/issues "NetDoc issues") repository, attaching the log. Visit NetDoc issues.
 
 ## Multiple neighbors
 
@@ -49,6 +49,4 @@ Interface mode is parsed by normalize_interface_mode(). Open an [issue on NetDoc
 An exception occurred: IntegrityError: Multiple neighbors on SWITCH5:GigabitEthernet0/3 (gi0/3) or VIOS4:GigabitEthernet0/0 (gi0/0)
 ~~~
 
-According to CDP and LLDP information, a device is connected to multiple neigbhor. In some situation NetDoc could see more than one neighbor attached to a single wire. In this case, NetDoc by default will raise an exception. To skip the exceptiom set both `RAISE_ON_CDP_FAIL` and `RAISE_ON_LLDP_FAIL` to False. Or add CDP and/or LLDP commands to `NORNIR_SKIP_LIST`.
-
-> CDP and LLDP details can differ. In some situation NetDoc could see more than one neighbor attached to a single wire. In this case, NetDoc by default will raise an exception. To skip the exceptiom set both `RAISE_ON_CDP_FAIL` and `RAISE_ON_LLDP_FAIL` to False.
+Based on CDP and LLDP information, multiple neighbors are detected on a single interface. NetDoc may encounter situations where it identifies more than one neighbor connected to a wire. By default, NetDoc raises an exception in such cases. To bypass the exception, set both `RAISE_ON_CDP_FAIL` and `RAISE_ON_LLDP_FAIL` to False. Alternatively, you can add CDP and/or LLDP commands to the `NORNIR_SKIP_LIST`.
