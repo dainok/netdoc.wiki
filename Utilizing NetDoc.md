@@ -9,7 +9,7 @@ To access discoverable devices, it is necessary to add the appropriate credentia
 * Password: The password (if required) used to log in to the device.
 * Enable password: The password (if required) to elevate privileges.
 
-![Add credential](/files/netdoc-credential.png "Add credential")
+![Add credential](files/netdoc-credential.png "Add credential")
 
 ## First discovery
 
@@ -23,7 +23,7 @@ Once you have configured at least one credential, you can initiate the discovery
 * Recurs every: leave it empty.
 * Commit changes: set it to `False` for a dry run.
 
-![Add and discover script](/files/netdoc-script-adddiscoverable.png "Add and discover script")
+![Add and discover script](files/netdoc-script-adddiscoverable.png "Add and discover script")
 
 Go to `Other` -> `Jobs` and monitor the job status:
 
@@ -47,7 +47,7 @@ After the jobs are completed, check the discoverable list:
 * The manually added discoverables should have devices attached and display some discovery logs.
 * The devices discovered via CDP and LLDP will be shown with an IP address but require additional information to be fully discovered (see the Discoverable section).
 
-![Add and discover script](/files/netdoc-script-adddiscoverable.png "Add and discover script")
+![Add and discover script](files/netdoc-script-adddiscoverable.png "Add and discover script")
 
 At this point, the NetBox database should be populated. If not, please refer to the Discovery logs section.
 
@@ -61,7 +61,7 @@ Once the ingestion phase is complete, all relevant data should be successfully i
 * Parsed: only success logs are parsed using different frameworks like NTC Templates. Parsing is controlled by the respective [parse method](https://github.com/dainok/netdoc/blob/master/netdoc/models.py#L355 "NetDoc models").
 * Ingested: parsed logs are ingested into NetBox. Ingestion is controlled by the [ingestion scripts](https://github.com/dainok/netdoc/tree/master/netdoc/ingestors "NetDoc ingestors").
 
-![Discovery logs](/files/netdoc-discoverylogs-list.png "Discovery logs")
+![Discovery logs](files/netdoc-discoverylogs-list.png "Discovery logs")
 
 ## Discoverable
 
@@ -73,7 +73,7 @@ Discoverables can be manually added or edited. Editing is required to discover d
 * Discoverable: set it to True if the device should be discovered.
 * Site: select the site to be associated with the device.
 
-![Add Discoverable](/files/netdoc-discoverable.png "Add Discoverable")
+![Add Discoverable](files/netdoc-discoverable.png "Add Discoverable")
 
 ## Manual discovery
 
@@ -81,18 +81,18 @@ Devices can be discovered using various methods.
 
 Go to `NetDoc` -> `Discoverables` and select one or more discoverables and click the `Discover Selected` button.
 
-![Discovery from discoverable list](/files/netdoc-discoverable-discover.png "Discovery from discoverable list")
+![Discovery from discoverable list](files/netdoc-discoverable-discover.png "Discovery from discoverable list")
 
 Go to `NetDoc` -> `Discoverables`, open a discoverable and click the `Discover` button.
 
-![Discovery from discoverable](/files/netdoc-discoverable-discover-single.png "Discovery from discoverable")
+![Discovery from discoverable](files/netdoc-discoverable-discover-single.png "Discovery from discoverable")
 
 Go to `Other` -> `Scripts` -> `NetDoc` -> `Discovery`:
 
 * Discoverables: choose one or more devices in the discoverables field. If left empty, all devices will be selected for discovery..
 * Undiscovered only: check the box if you want to select only undiscovered devices for discovery..
 
-![Discovery script](/files/netdoc-scripts-discovery.png "Discovery scripts")
+![Discovery script](files/netdoc-scripts-discovery.png "Discovery scripts")
 
 > Devices with `discoverable = False` will be skipped during the discovery process.
 
@@ -104,6 +104,6 @@ Logs can be manually ingested or re-ingested. Go to `Other` -> `Scripts` -> `Net
 * Re ingest: check this box if you want to re-ingest all previously ingested logs.
 * Max ingested logs: divide the job into multiple tasks.
 
-![Ingest script](/files/netdoc-scripts-ingest.png "Ingest scripts")
+![Ingest script](files/netdoc-scripts-ingest.png "Ingest scripts")
 
 [To Be Continued]

@@ -6,9 +6,8 @@ The ingestion process may fail if NetDoc encounters an unknown situation. To inv
 
 Example:
 
-|-|-|-|
-|32|Info|Ingesting log 255 with command show interfaces switchport on device 172.25.82.48 via netmiko_cisco_ios|
-|33|Failure|An exception occurred: ValueError: Invalid interface mode ??? (10)|
+| 32 | Info | Ingesting log 255 with command show interfaces switchport on device 172.25.82.48 via netmiko_cisco_ios |
+| 33 | Failure | An exception occurred: ValueError: Invalid interface mode ??? (10) |
 
 In the above error, the log `255` fails because `???` represents an invalid interface mode. For further information, refer to this page.
 
