@@ -13,6 +13,11 @@ Example:
 
 In the above error, the log `255` fails because `???` represents an invalid interface mode. For further information, refer to this page.
 
+To debug the ingestion phase, consider to export and import logs in a development NetDoc instance. Refers to:
+
+* `scripts/log_import.py` to import previously exported logs.
+* `scripts/log_ingest.py` to (re) ingest one or more logs.
+
 ## Nornir inventory is empty
 
 ~~~
@@ -51,3 +56,12 @@ An exception occurred: IntegrityError: Multiple neighbors on SWITCH5:GigabitEthe
 ~~~
 
 Based on CDP and LLDP information, multiple neighbors are detected on a single interface. NetDoc may encounter situations where it identifies more than one neighbor connected to a wire. By default, NetDoc raises an exception in such cases. To bypass the exception, set both `RAISE_ON_CDP_FAIL` and `RAISE_ON_LLDP_FAIL` to False. Alternatively, you can add CDP and/or LLDP commands to the `NORNIR_SKIP_LIST`.
+
+## Parsing errors
+
+Parsing is currenlty demanded to [NTC templates](https://github.com/networktocode/ntc-templates/issues "NTC Templates issues").
+
+To debug the parsing phase, consider to export and import logs in a development NetDoc instance. Refers to:
+
+* `scripts/log_parse_ntc.py` to parse logs directly using NTC templates (useful to debug or add NTC templates).
+* `scripts/log_parse.py` to parse logs via NetDoc.
