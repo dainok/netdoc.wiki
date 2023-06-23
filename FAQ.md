@@ -45,7 +45,7 @@ Traceback (most recent call last):
   File "/Users/dainese/src/netdoc/netdoc/utils.py", line 494, in normalize_interface_mode
     raise ValueError(f"Invalid interface mode {mode}")
 ValueError: Invalid interface mode ??? (10)
-~~~|
+~~~
 
 The interface mode is processed by `normalize_interface_mode()`. To address this issue, open an [issue on NetDoc](https://github.com/dainok/netdoc/issues "NetDoc issues") repository, attaching the log. Visit NetDoc issues.
 
