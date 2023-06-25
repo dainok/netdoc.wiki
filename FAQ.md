@@ -72,17 +72,17 @@ To debug the parsing phase, consider to export and import logs in a development 
 Jun 25 13:07:00 netbox python3[2106]: rq.timeouts.JobTimeoutException: Task exceeded maximum timeout value (300 seconds)
 ~~~
 
-The Django RQ jobs is exceeding the value defined in the configuration file. Edit your `configuration.py` file and increase:
+It means that the Django RQ job has surpassed the timeout value specified in the configuration file. Edit your `configuration.py` file and increase:
 
 ~~~
 RQ_DEFAULT_TIMEOUT = 600
 ~~~
 
-Otherwise you can skip some discovery commands.
+Alternatively, use configure `NORNIR_SKIP_LIST` described below.
 
 ## How to skip discovery commands
 
-In large environment, ingesting routes, ARP tables, MAC address tables could be a pain. To skip some commands, edit your `configuration.py` and add the commands you want to skip:
+In large environments, ingesting routes, ARP tables, and MAC address tables can be time-consuming. To skip specific discovery commands, edit your `configuration.py` and add the commands you want to skip:
 
 ~~~
 PLUGINS_CONFIG = {
@@ -96,7 +96,4 @@ PLUGINS_CONFIG = {
 }
 ~~~
 
-Mind that `NORNIR_SKIP_LIST` is a list of RegEx.
-
-
-TO BE CONTINUED
+Please note that the `NORNIR_SKIP_LIST` parameter is a list of regular expressions (RegEx).

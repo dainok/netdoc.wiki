@@ -106,85 +106,82 @@ Logs can be manually ingested or re-ingested. Go to `Other` -> `Scripts` -> `Net
 
 ![Ingest script](files/netdoc-scripts-ingest.png "Ingest scripts")
 
-[To Be Continued]
-
 ## Post discovery
 
-Once the discovery and ingestion phases are terminated, you should review:
+After completing the discovery and ingestion phases, it is necessary to perform the following review tasks using a technical formal language:
 
-* Logs: in `NetDoc` -> `Logs`, check which supported logs has errors (`success = False`, `parsed = False`, `ingested = False`).
-* Devices: in `Devices` -> `Devices`, review ingested devices and pay attetion to interfaces and IP addresses.
-* Cables: in `Connections` -> `Cables`, review ingested cables.
-* IP Addresses: in `IPAM` -> `IP ADDRESSES` -> `IP Addresses`, review ingested IP addresses.
-* Prefixes: in `IPAM` -> `PREFIXES` -> `Prefixes`, review prefixes (for each IP addresses, the IP network should be ingested).
-* VRFs: in `IPAM` -> `VRFS`-> `VRFs`, review ingested VRFs (check for missing and duplicated VRFs).
-* VLANs: in `IPAM` -> `VLANS` -> `VLANs`, review ingested VLANs (check for missing and duplicated VLANs).
+* Logs: in `NetDoc` -> `Logs`, check for errors in the supported logs (`success = False`, `parsed = False`, `ingested = False`).
+* Devices: in `Devices` -> `Devices`, review the ingested devices. Pay close attention to the interfaces and IP addresses associated with each device.
+* Cables: in `Connections` -> `Cables`, review the ingested cables.
+* IP Addresses: in `IPAM` -> `IP ADDRESSES` -> `IP Addresses` and review the ingested IP addresses.
+* Prefixes: in `IPAM` -> `PREFIXES` -> `Prefixes` and review the prefixes. Ensure that the IP network is correctly associated with each IP address.
+* VRFs: in `IPAM` -> `VRFS`-> `VRFs` and review the ingested VRFs. Check for missing or duplicated VRFs.
+* VLANs: in `IPAM` -> `VLANS` -> `VLANs` and review the ingested VLANs. Look for any missing or duplicated VLANs.
 
-Remember that trunk configured to pass `1,1000-3000` VLANs will ingest 2001 VLANs even if they are not used. The reason is NetBox allows interface to be configured to trunk all VLANs, or to specify VLANs one by one.
+It's important to note that if a trunk is configured to pass VLANs such as `1,1000-3000`, it will ingest 2001 VLANs even if they are not being used. This behavior is due to NetBox allowing interfaces to be configured to trunk all VLANs or specify them individually.
 
-## Fixing IP addresses VRF
+## Fixing IP Addresses and VRFs
 
-VRF is an attribute local to the device. From a human perspective, VRFs are global. This can lead to ingestion errors:
+VRFs are attributes local to each device but can be perceived globally. This can result in ingestion errors in the following scenarios:
 
-* Local interface could be in the `default` VRF, but the network is associated and exported using a specific VRF.
-* Local interface could be configured in the `VRFGREEN`, even if the correct name is `GREEN`.
+* The local interface may be associated with the `default` VRF, but the network is associated and exported using a specific VRF.
+* The local interface may be configured with the VRF name as `VRFGREEN`, even though the correct name is `GREEN`.
 
-After the discovery and ingestion phases, a network administrator should review IP addresses and Prefixes and fix VRFs.
+After completing the discovery and ingestion phases, a network administrator should review the IP addresses and prefixes and fix any VRF-related issues.
 
-Got to `IPAM` -> `PREFIXES` -> `Prefixes`, delete duplicates, and fix VRF:
+Got to `IPAM` -> `PREFIXES` -> `Prefixes`, delete any duplicated entries, and fix the VRF assignments:
 
 ![Prefixes](files/netbox-prefixes.png "Prefixes")
 
-The above screenshot shows 4 duplicated VRFs that should be deleted.
+The screenshot above illustrates four duplicated VRFs that should be deleted.
 
-Go to `IPAM` -> `IP ADDRESSES` -> `IP Addresses`, delete duplicates, and fix VRF:
+Go to `IPAM` -> `IP ADDRESSES` -> `IP Addresses`, delete any duplicated entries, and correct the VRF assignments:
 
 ![IP Addresses](files/netbox-ipaddresses.png "IP Addresses")
 
-The above screenshot shows 2 IP addresses in the wrong VRF.
+The screenshot above displays two IP addresses that are assigned to the wrong VRF.
 
-Changes will not be overwritten by NetDoc anymore.
+Please note that any changes made will no longer be overwritten by NetDoc.
 
-Finally go to `Other` -> `Reports`, run `VRFIpPrefixIntegrityCheck` and check for errors:
+Finally go to `Other` -> `Reports`, run `VRFIpPrefixIntegrityCheck` and verify if any errors are reported:
 
 ![VRFIpPrefixIntegrityCheck report](files/netdoc-report-vrfipprefixintegritycheck.png "VRFIpPrefixIntegrityCheck report")
 
-The above screenshot shows some IP addresses (global VRF) that don't belong to any Prefix. The reason is that IP addresses are in a specific VRF, not in the global.
+The screenshot above highlights certain IP addresses belonging to the global VRF that do not correspond to any prefix. This discrepancy occurs because the IP addresses are associated with a specific VRF rather than the global VRF.
 
 ## Network diagrams
 
-Network diagrams can be plotted by NetDoc. Go to `NetDoc` -> `DIAGRAMS` -> `Diagrams` and add a new network diagram:
+NetDoc enables the creation of network diagrams. Go to `NetDoc` -> `DIAGRAMS` -> `Diagrams` and add a new network diagram:
 
-* Name: the name of the network diagram.
-* Mode: select the mode of the network diagram. L2 to plot a layer 2 (cables) diagram, L3 to plot a network (routing) diagram.
-* Device roles: limit the network diagram to one or more device roles. Leave empty do include everityhing.
-* Sites: limit the network diagram to one or more sites. Leave empty to include eveything.
-* Vrfs: limit the network diagram to one or more VRFs. Leave empty to include everything.
-* Include global vrf: set and leaave the previous field empty to include global VRF only.
+* Name: specify a name for the network diagram.
+* Mode: select either L2 for a layer 2 (cables) diagram or L3 for a network (routing) diagram.
+* Device roles: limit the network diagram to specific device roles. Leave this field empty to include all device roles.
+* Sites: limit the network diagram to specific sites. Leave this field empty to include all sites.
+* Vrfs: limit the network diagram to specific VRFs. Leave this field empty to include all VRFs.
+* Include global vrf: set this field and leave the previous field empty to include only the global VRF.
 
 ![Add diagram](files/netdoc-diagram.png "Add diagram")
 
-Now go to `NetDoc` -> `DIAGRAMS` -> `Diagrams` and open the new diagram:
+Once the new diagram is added, go to `NetDoc` -> `DIAGRAMS` -> `Diagrams` and open the new diagram:
 
 ![Diagram](files/netdoc-diagram-example-1.png "Diagram")
 
-Mind that:
+Please keep in mind the following details:
 
-* Node icons depends on device role; by default devices are created using a generic `Unknown` role.
-* Node positions are random and dynamic. Use the `Static` button to select and fix positions, finally press `Save`.
-* Press `Export` to download the diagram in [Draw.io](https://app.diagrams.net/ "Draw.io") format.
+* The node icons in the diagram depend on the device roles. By default, devices are created using a generic `Unknown` role.
+* Node positions in the diagram are random and dynamic. Use the Static button to select and fix positions, then press `Save`.
+* To download the diagram in [Draw.io](https://app.diagrams.net/ "Draw.io") format, click on `Export`.
 
-Icons are controlled by [DeviceImageChoices](https://github.com/dainok/netdoc/blob/master/netdoc/models.py#L27 "NetDoc models") (NetDoc diagram) and [DRAWIO_ROLE_MAP](https://github.com/dainok/netdoc/blob/master/netdoc/utils.py "NetDoc utils"). Icons used by NetDoc are a courtesy of [Netbox Topology Views Plugin](https://github.com/mattieserver/netbox-topology-views "Netbox Topology Views Plugin").
+The icons used in NetDoc diagrams are controlled by [DeviceImageChoices](https://github.com/dainok/netdoc/blob/master/netdoc/models.py#L27 "NetDoc models") (NetDoc diagram) and [DRAWIO_ROLE_MAP](https://github.com/dainok/netdoc/blob/master/netdoc/utils.py "NetDoc utils"). These icons are courtesy of the [Netbox Topology Views Plugin](https://github.com/mattieserver/netbox-topology-views "Netbox Topology Views Plugin").
 
-To automatically create all a required device roles, go to `Other` -> `Scripts` and run `Create device roles`. Then go to `Devices` -> `DEVICES` -> `Devices` and update the device role.
+To automatically create all required device roles, access the Scripts section under Other and run the script named Create device roles. Then, go to `Devices` -> `DEVICES` -> `Devices` and update the device role.
 
 ![Diagram](files/netdoc-diagram-example-2.png "Diagram")
 
 ## Maintenance jobs
 
-Discover
-Update IPAM from ARP tables
-Purge
+There are additional considerations regarding the usage of NetDoc for maintenance purposes:
 
-
-TO BE CONTINUED
+* Discovery can be scheduled to run continuously. Go to `Other` -> `Scripts` -> `Discover` and configure a recurrent job for the Discover script.
+* The IPAM can be updated from ARP tables. Before proceeding, ensure that you have checked the VRFIpPrefixIntegrityCheck report (mentioned earlier). Go to `Other` -> `Scripts` -> `Update IPAM from ARP tables` and configure a recurrent job.
+* It is recommended to delete old discovery logs, ARP entries, and MAC address entries periodically. Go to `Other` -> `Scripts` -> `Discover` and configure a recurrent job.
