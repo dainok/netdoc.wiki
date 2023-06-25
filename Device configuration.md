@@ -31,6 +31,14 @@ NetDoc access to Cisco NXOS via SSH using username and password.
 NetDoc access to Cisco XR devices via SSH using username and password.
 
 ~~~
+username netdoc password netdoc
+username netdoc group read-only-tg
+hostname router1
+domain name example.com
+line default
+ timestamp disable
+ transport input ssh
+ssh server v2
 ~~~
 
 ## HPE Comware
