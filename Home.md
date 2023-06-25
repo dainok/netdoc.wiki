@@ -9,7 +9,7 @@ NetDoc would be the industrialized, open-source tool available to the public to 
 1. [NetBox with NetDoc installation](/dainok/netdoc/wiki/NetBox-with-NetDoc-installation "NetBox with NetDoc installation")
 1. [Utilizing NetDoc](/dainok/netdoc/wiki/Utilizing-NetDoc "Utilizing NetDoc")
 1. [Developing NetDoc](/dainok/netdoc/wiki/Developing-NetDoc "Developing NetDoc")
-1. [Frequently Asked Questions and Errors](/dainok/netdoc/wiki/Developing-NetDoc "Frequently Asked Questions and Errors")
+1. [Frequently Asked Questions and Errors](/dainok/netdoc/wiki/FAQ "Frequently Asked Questions and Errors")
 
 ## Use Cases
 
