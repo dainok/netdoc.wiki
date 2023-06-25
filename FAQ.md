@@ -65,3 +65,38 @@ To debug the parsing phase, consider to export and import logs in a development 
 
 * `scripts/log_parse_ntc.py` to parse logs directly using NTC templates (useful to debug or add NTC templates).
 * `scripts/log_parse.py` to parse logs via NetDoc.
+
+## Task exceeded maximum timeout value 
+
+~~~
+Jun 25 13:07:00 netbox python3[2106]: rq.timeouts.JobTimeoutException: Task exceeded maximum timeout value (300 seconds)
+~~~
+
+The Django RQ jobs is exceeding the value defined in the configuration file. Edit your `configuration.py` file and increase:
+
+~~~
+RQ_DEFAULT_TIMEOUT = 600
+~~~
+
+Otherwise you can skip some discovery commands.
+
+## How to skip discovery command
+
+In large environment, ingesting routes, ARP tables, MAC address tables could be a pain. To skip some commands, edit your `configuration.py` and add the commands you want to skip:
+
+~~~
+PLUGINS_CONFIG = {
+    'netdoc': {
+        'NORNIR_SKIP_LIST': [
+          r'^show ip route', # Skip all commands starting with "show ip route"
+          r'^show ip arp', # Skip all commmands starting with "show ip arp"
+          r'^show mac', # Skip all commands starting with "show mac"
+        ]
+    }
+}
+~~~
+
+Mind that `NORNIR_SKIP_LIST` is a list of RegEx.
+
+
+TO BE CONTINUED

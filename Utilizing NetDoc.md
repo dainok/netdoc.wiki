@@ -151,4 +151,40 @@ Finally go to `Other` -> `Reports`, run `VRFIpPrefixIntegrityCheck` and check fo
 
 The above screenshot shows some IP addresses (global VRF) that don't belong to any Prefix. The reason is that IP addresses are in a specific VRF, not in the global.
 
+## Network diagrams
+
+Network diagrams can be plotted by NetDoc. Go to `NetDoc` -> `DIAGRAMS` -> `Diagrams` and add a new network diagram:
+
+* Name: the name of the network diagram.
+* Mode: select the mode of the network diagram. L2 to plot a layer 2 (cables) diagram, L3 to plot a network (routing) diagram.
+* Device roles: limit the network diagram to one or more device roles. Leave empty do include everityhing.
+* Sites: limit the network diagram to one or more sites. Leave empty to include eveything.
+* Vrfs: limit the network diagram to one or more VRFs. Leave empty to include everything.
+* Include global vrf: set and leaave the previous field empty to include global VRF only.
+
+![Add diagram](files/netdoc-diagram.png "Add diagram")
+
+Now go to `NetDoc` -> `DIAGRAMS` -> `Diagrams` and open the new diagram:
+
+![Diagram](files/netdoc-diagram-example-1.png "Diagram")
+
+Mind that:
+
+* Node icons depends on device role; by default devices are created using a generic `Unknown` role.
+* Node positions are random and dynamic. Use the `Static` button to select and fix positions, finally press `Save`.
+* Press `Export` to download the diagram in [Draw.io](https://app.diagrams.net/ "Draw.io") format.
+
+Icons are controlled by [DeviceImageChoices](https://github.com/dainok/netdoc/blob/master/netdoc/models.py#L27 "NetDoc models") (NetDoc diagram) and [DRAWIO_ROLE_MAP](https://github.com/dainok/netdoc/blob/master/netdoc/utils.py "NetDoc utils"). Icons used by NetDoc are a courtesy of [Netbox Topology Views Plugin](https://github.com/mattieserver/netbox-topology-views "Netbox Topology Views Plugin").
+
+To automatically create all a required device roles, go to `Other` -> `Scripts` and run `Create device roles`. Then go to `Devices` -> `DEVICES` -> `Devices` and update the device role.
+
+![Diagram](files/netdoc-diagram-example-2.png "Diagram")
+
+## Maintenance jobs
+
+Discover
+Update IPAM from ARP tables
+Purge
+
+
 TO BE CONTINUED
