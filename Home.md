@@ -61,6 +61,31 @@ Correlate data from different sources requires some assumptions:
 * Templates are used to parse hostnames and to select the right ingestor. If Netmiko can understand that `show ip arp` and `show ip arp vrf red` need the same template, ingestors must be aware of the specific VRF that can be found in the command line.
 * L2 neighbors (LLDP/CDP) are used to guess L1 cabling. Interfaces with multiple netibhors raise an exception. NetDoc can be configured to skip that exception.
 
+## A laboratory scenario
+
+Presented below is a screenshot illustrating an EVE-NG topology:
+
+![Showcase on EVE-NG](files/showcase-eve-ng.png "Showcase on EVE-NG")
+
+The subsequent screenshot showcases the findings of NetDoc regarding the Layer 2 (L2) perspective:
+
+![Showcase on NetDoc (L2)](files/showcase-netdoc-l2.png "Showcase on NetDoc (L2)")
+
+Should an absence of a link between Switch4 and Switch5 be observed, the issue can be attributed to an anomaly within EVE-NG. Specifically, it appears that Cisco Discovery Protocol (CDP) fails to propagate information across the said link. Consequently, the veracity of NetDoc's findings remains intact.
+
+Finally, the conclusive screenshot depicts the L3 perspective findings as uncovered by NetDoc:
+
+![Showcase on NetDoc (L3)](files/showcase-netdoc-l3.png "Showcase on NetDoc (L3)")
+
+Please note that the management and keep-alive Virtual Routing and Forwarding (VRF) entities have been deliberately excluded from the analysis.
+
+The following are the L2 and L3 diagrams exported in Draw.io:
+
+![Showcase on Draw.io (L2)](files/showcase-drawio-l2.png "Showcase on Draw.io (L2)")
+
+![Showcase on Draw.io (L3)](files/showcase-draw-l3.png "Showcase on Draw.io (L3)")
+
+
 ## Request for Help
 
 If you require assistance, please [open an issue on GitHub](https://github.com/dainok/netdoc/issues "FWAdmin issues") and consider [sponsoring the project](https://github.com/sponsors/dainok "Become a sponsor to Andrea Dainese").
