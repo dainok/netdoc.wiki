@@ -10,7 +10,7 @@ ip domain-name example.com
 crypto key generate rsa modulus 2048
 ip ssh version 2
 username netdoc privilege 15 password netdoc
-line vty 0 4
+line vty 0 15
  transport input ssh
 ~~~
 
@@ -24,6 +24,14 @@ Security considerations:
 NetDoc access to Cisco NXOS via SSH using username and password.
 
 ~~~
+role name read-only
+  rule 2 permit command show running-config
+  rule 1 permit read
+username netdoc password netdoc
+username netdoc role read-only
+hostname spine1
+ip domain-name example.com
+ssh key rsa 2048
 ~~~
 
 ## Cisco XR

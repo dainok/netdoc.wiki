@@ -107,3 +107,49 @@ Logs can be manually ingested or re-ingested. Go to `Other` -> `Scripts` -> `Net
 ![Ingest script](files/netdoc-scripts-ingest.png "Ingest scripts")
 
 [To Be Continued]
+
+## Post discovery
+
+Once the discovery and ingestion phases are terminated, you should review:
+
+* Logs: in `NetDoc` -> `Logs`, check which supported logs has errors (`success = False`, `parsed = False`, `ingested = False`).
+* Devices: in `Devices` -> `Devices`, review ingested devices and pay attetion to interfaces and IP addresses.
+* Cables: in `Connections` -> `Cables`, review ingested cables.
+* IP Addresses: in `IPAM` -> `IP ADDRESSES` -> `IP Addresses`, review ingested IP addresses.
+* Prefixes: in `IPAM` -> `PREFIXES` -> `Prefixes`, review prefixes (for each IP addresses, the IP network should be ingested).
+* VRFs: in `IPAM` -> `VRFS`-> `VRFs`, review ingested VRFs (check for missing and duplicated VRFs).
+* VLANs: in `IPAM` -> `VLANS` -> `VLANs`, review ingested VLANs (check for missing and duplicated VLANs).
+
+Remember that trunk configured to pass `1,1000-3000` VLANs will ingest 2001 VLANs even if they are not used. The reason is NetBox allows interface to be configured to trunk all VLANs, or to specify VLANs one by one.
+
+## Fixing IP addresses VRF
+
+VRF is an attribute local to the device. From a human perspective, VRFs are global. This can lead to ingestion errors:
+
+* Local interface could be in the `default` VRF, but the network is associated and exported using a specific VRF.
+* Local interface could be configured in the `VRFGREEN`, even if the correct name is `GREEN`.
+
+After the discovery and ingestion phases, a network administrator should review IP addresses and Prefixes and fix VRFs.
+
+Got to `IPAM` -> `PREFIXES` -> `Prefixes`, delete duplicates, and fix VRF:
+
+![Prefixes](files/netbox-prefixes.png "Prefixes")
+
+The above screenshot shows 4 duplicated VRFs that should be deleted.
+
+Go to `IPAM` -> `IP ADDRESSES` -> `IP Addresses`, delete duplicates, and fix VRF:
+
+![IP Addresses](files/netbox-ipaddresses.png "IP Addresses")
+
+The above screenshot shows 2 IP addresses in the wrong VRF.
+
+Changes will not be overwritten by NetDoc anymore.
+
+Finally go to `Other` -> `Reports`, run `VRFIpPrefixIntegrityCheck` and check for errors:
+
+![VRFIpPrefixIntegrityCheck report](files/netdoc-report-vrfipprefixintegritycheck.png "VRFIpPrefixIntegrityCheck report")
+
+
+
+
+TO BE CONTINUED
