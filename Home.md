@@ -83,8 +83,7 @@ The following are the L2 and L3 diagrams exported in Draw.io:
 
 ![Showcase on Draw.io (L2)](files/showcase-drawio-l2.png "Showcase on Draw.io (L2)")
 
-![Showcase on Draw.io (L3)](files/showcase-draw-l3.png "Showcase on Draw.io (L3)")
-
+![Showcase on Draw.io (L3)](files/showcase-drawio-l3.png "Showcase on Draw.io (L3)")
 
 ## Request for Help
 
