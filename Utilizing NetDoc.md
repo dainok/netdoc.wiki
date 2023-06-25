@@ -149,7 +149,6 @@ Finally go to `Other` -> `Reports`, run `VRFIpPrefixIntegrityCheck` and check fo
 
 ![VRFIpPrefixIntegrityCheck report](files/netdoc-report-vrfipprefixintegritycheck.png "VRFIpPrefixIntegrityCheck report")
 
-
-
+The above screenshot shows some IP addresses (global VRF) that don't belong to any Prefix. The reason is that IP addresses are in a specific VRF, not in the global.
 
 TO BE CONTINUED
