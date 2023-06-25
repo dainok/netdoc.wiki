@@ -80,7 +80,7 @@ RQ_DEFAULT_TIMEOUT = 600
 
 Otherwise you can skip some discovery commands.
 
-## How to skip discovery command
+## How to skip discovery commands
 
 In large environment, ingesting routes, ARP tables, MAC address tables could be a pain. To skip some commands, edit your `configuration.py` and add the commands you want to skip:
 
