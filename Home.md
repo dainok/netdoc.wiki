@@ -60,6 +60,7 @@ Correlate data from different sources requires some assumptions:
 * A method to get the hostname of discoverable devices exists. This hostname is used to create NetBox devices associated to discoverables.
 * Templates are used to parse hostnames and to select the right ingestor. If Netmiko can understand that `show ip arp` and `show ip arp vrf red` need the same template, ingestors must be aware of the specific VRF that can be found in the command line.
 * L2 neighbors (LLDP/CDP) are used to guess L1 cabling. Interfaces with multiple netibhors raise an exception. NetDoc can be configured to skip that exception.
+* Virtual machine name is the hostname used by the inner operating system.
 
 ## A laboratory scenario
 

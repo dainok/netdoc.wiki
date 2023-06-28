@@ -78,6 +78,18 @@ Test your code:
 
 If everything is functioning correctly, you can proceed to commit your code and create a pull request.
 
+## Adding Support for New Devices
+
+In order to support new devices, the following steps should be taken:
+
+* Incorporate the new discovery mode into the [DiscoveryModeChoices](https://github.com/dainok/netdoc/blob/master/netdoc/models.py#L63 "DiscoveryModeChoices class on models.py") class and modify the [Credential](https://github.com/dainok/netdoc/blob/master/netdoc/models.py#L154 "Credential class on models.py") class accordingly in the [models.py](https://github.com/dainok/netdoc/blob/master/netdoc/models.py "models.py") file.
+* Eventually make adjustments to [nornir_inventory.py](https://github.com/dainok/netdoc/blob/master/netdoc/nornir_inventory.py "nornir_inventory.py") to enable the passing of attributes from NetDoc inventory to Nornir.
+* Integrate the new discovery script into the discoverers module. Thoroughly test and debug the discovery script using [scripts/discovery_immediate.py](https://github.com/dainok/netdoc/blob/master/scripts/discovery_immediate.py "discovery_immediate.py script").
+* Include the new ingestor scripts within the [ingestors](https://github.com/dainok/netdoc/tree/master/netdoc/ingestors "Ingestors") module.
+* Develop a new [testing scenario](https://github.com/dainok/netdoc/tree/master/netdoc/tests "Testing scenarios").
+
+For further guidance and as an example, please refer to [this pull request](https://github.com/dainok/netdoc/pull/34/files "Integrate vSphere PR").
+
 ## Debugging
 
 Using and developing NetDoc requires to debug disvoery, parser, and ingestor scripts. In order, follow the below paragraphs.
