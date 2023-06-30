@@ -172,7 +172,7 @@ Please keep in mind the following details:
 * Node positions in the diagram are random and dynamic. Use the Static button to select and fix positions, then press `Save`.
 * To download the diagram in [Draw.io](https://app.diagrams.net/ "Draw.io") format, click on `Export`.
 
-The icons used in NetDoc diagrams are controlled by [DeviceImageChoices](https://github.com/dainok/netdoc/blob/master/netdoc/models.py#L27 "NetDoc models") (NetDoc diagram) and [DRAWIO_ROLE_MAP](https://github.com/dainok/netdoc/blob/master/netdoc/utils.py "NetDoc utils"). These icons are courtesy of the [Netbox Topology Views Plugin](https://github.com/mattieserver/netbox-topology-views "Netbox Topology Views Plugin").
+The stencils used in NetDoc diagrams are controlled by [DeviceImageChoices](https://github.com/dainok/netdoc/blob/master/netdoc/models.py#L27 "NetDoc models") (NetDoc diagram) and [DRAWIO_ROLE_MAP](https://github.com/dainok/netdoc/blob/master/netdoc/utils.py "NetDoc utils"). These stencils are courtesy of the [Draw.io](https://github.com/jgraph/drawio/tree/dev/src/main/webapp/stencils "Draw.io").
 
 To automatically create all required device roles, access the Scripts section under Other and run the script named Create device roles. Then, go to `Devices` -> `DEVICES` -> `Devices` and update the device role.
 
