@@ -11,6 +11,8 @@ To access discoverable devices, it is necessary to add the appropriate credentia
 
 ![Add credential](files/netdoc-credential.png "Add credential")
 
+Credentials are encrypted using `SECRET_KEY` defined in the configuration file.
+
 ## First discovery
 
 Once you have configured at least one credential, you can initiate the discovery process. Go to `Other` -> `Scripts` -> `NetDoc` -> `Add and discover` and configure your discovery parameters:
