@@ -49,6 +49,12 @@ line default
 ssh server v2
 ~~~
 
+Generate host keys using:
+
+~~~
+crypto key generate rsa
+~~~
+
 ## HPE Comware
 
 NetDoc access to HPE Comware devices via SSH using username and password.
