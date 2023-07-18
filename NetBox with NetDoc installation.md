@@ -6,7 +6,7 @@ The installation of NetBox is covered in the official [documentation](https://do
 To ensure the proper functioning of NetBox, you need to install some additional packages:
 
 ~~~
-sudo apt install -y apache2 python3 python3-pip python3-venv python3-dev build-essential libxml2-dev libxslt1-dev libffi-dev libpq-dev libssl-dev zlib1g-dev postgresql redis
+sudo apt install -y git sudo apache2 python3 python3-pip python3-venv python3-dev build-essential libxml2-dev libxslt1-dev libffi-dev libpq-dev libssl-dev zlib1g-dev postgresql redis
 ~~~
 
 NetBox will run as the `netbox` user and will be installed in the `/opt` directory:
@@ -20,7 +20,6 @@ Download the NetBox sources from GitHub and adjust the permissions:
 ~~~
 sudo git clone -b v3.4.10 https://github.com/netbox-community/netbox /opt/netbox
 sudo chown netbox:netbox /opt/netbox/ -R
-sudo find /opt/netbox/netbox/static/ -type f -exec chmod a+r {} \;
 sudo find /opt/netbox/ -type d -exec chmod a+xr {} \;
 ~~~
 
@@ -29,8 +28,7 @@ Optionally, you can choose a different [NetBox release](https://github.com/netbo
 Download also NTC templates:
 
 ~~~
-sudo git clone --depth=1 https://github.com/networktocode/ntc-templates /opt/ntc
--templates
+sudo git clone --depth=1 https://github.com/networktocode/ntc-templates /opt/ntc-templates
 sudo chown netbox:netbox /opt/ntc-templates -R
 ~~~
 
@@ -61,7 +59,7 @@ sudo -u netbox cp /opt/netbox/contrib/gunicorn.py /opt/netbox/gunicorn.py
 sudo -u netbox chmod 600 /opt/netbox/netbox/netbox/configuration.py
 sudo openssl req -x509 -newkey rsa:4096 -keyout /etc/ssl/private/netbox.key -nodes -out /etc/ssl/certs/netbox.crt -sha256 -days 3650
 sudo cp /opt/netbox/contrib/apache.conf /etc/apache2/sites-available/001-netbox.conf
-sudo a2enmod proxy ssl headers proxy_http
+sudo a2enmod proxy ssl headers proxy_http rewrite
 sudo a2dissite 000-default
 sudo a2ensite 001-netbox
 ~~~
@@ -115,7 +113,7 @@ SECRET_KEY = '01234567890123456789012345678901234567890123456789'
 Make sure to:
 
 * Set a strong password for PostgreSQL.
-* Use a random secret key.
+* Use a random secret key (use `/opt/netbox/netbox/generate_secret_key.py` to generate a key).
 * Secure the Redis configuration.
 * Set `NTC_TEMPLATES_DIR` pointing NTC templates.
 
