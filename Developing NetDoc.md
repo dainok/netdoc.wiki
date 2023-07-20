@@ -92,13 +92,22 @@ For further guidance and as an example, please refer to [this pull request](http
 
 ## Adding stencils for diagrams
 
-In order to support new stencils, the dollowing steps should be taken:
+In order to support new stencils, the following steps should be taken:
 
 * Define new device roles into [DeviceImageChoices on models.py](https://github.com/dainok/netdoc/blob/master/netdoc/models.py#L28 "DeviceImageChoices").
 * Add the css style into [DRAWIO_ROLE_MAP on utils.py](https://github.com/dainok/netdoc/blob/master/netdoc/utils.py#L66 "DRAWIO_ROLE_MAP") using [Draw.io web application](https://app.diagrams.net/# "Draw.io") as template (export a diagram containing only one stencil in XML format).
 * Add the stencil in PNG format into [netdoc/static/netdoc/img](https://github.com/dainok/netdoc/tree/master/netdoc/static/netdoc/img "static image folder") (export a diagram containing only one stencil in PNG format, with a transparent background, without including the diagram in the image file).
 
 For further guidance and as an example, please refer to [this pull request](https://github.com/dainok/netdoc/pull/39/files "Replace stencils").
+
+## Adding diagrams
+
+In order to support new diagrams, the following steps should be taken:
+
+* Define new diagram types into [DiagramModeChoices on models.py](https://github.com/dainok/netdoc/blob/master/netdoc/models.py#L60 "DiagramModeChoices").
+* Add the functions to get the diagram data and to export it in Draw.io format into [netdoc/utls.py](https://github.com/dainok/netdoc/blob/master/netdoc/utils.py "utils.py"): in the example linked below `get_site_topology_data` and `get_site_drawio_topology` implement the new `site` diagram type.
+
+For further guidance and as an example, please refer to [this pull request](https://github.com/dainok/netdoc/pull/45/files "Replace stencils").
 
 ## Debugging
 
