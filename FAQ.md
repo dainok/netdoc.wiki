@@ -97,3 +97,11 @@ PLUGINS_CONFIG = {
 ~~~
 
 Please note that the `NORNIR_SKIP_LIST` parameter is a list of regular expressions (RegEx).
+
+## 404 errors while loading network diagram
+
+If you have 404 errors while loading network diagramas, you need to rebuild the static file repository as following:
+
+~~~
+/opt/netbox/venv/bin/python3 /opt/netbox/netbox/manage.py collectstatic
+~~~
