@@ -105,3 +105,13 @@ If you have 404 errors while loading network diagramas, you need to rebuild the 
 ~~~
 /opt/netbox/venv/bin/python3 /opt/netbox/netbox/manage.py collectstatic
 ~~~
+
+## Cannot import use_connection from rq
+
+There is an incompatibility between the latest RQ version and NetBox 3.4.10:
+
+~~~
+Jul 25 16:47:19 netbox python3[2334]: ImportError: cannot import name 'use_connection' from 'rq' (/opt/netbox/venv/lib/python3.9/site-packages/rq/__init__.py)
+~~~
+
+Install RQ 1.13.0: `pip install rq==1.13.0` and eventually update `local_requirements.txt`.
