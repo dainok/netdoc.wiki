@@ -104,6 +104,7 @@ PLUGINS_CONFIG = {
         # 'NORNIR_SKIP_LIST': [],
         # 'RAISE_ON_CDP_FAIL': True,
         # 'RAISE_ON_LLDP_FAIL': True,
+        # 'ROLE_MAP': {},
     },
 }
 RQ_DEFAULT_TIMEOUT = 600
@@ -126,6 +127,7 @@ Optionally, you can:
 * Define wich command should be skipped (`NORNIR_SKIP_LIST`).
 * Skip exception on CDP discovery (`RAISE_ON_CDP_FAIL`).
 * Skip exception on LLDP discovery (`RAISE_ON_LLDP_FAIL`).
+* Custom role-icon mapping (e.g. `ROLE_MAP: {'custom-role-slug': 'router'}`).
 
 Finally, upgrade the NetBox environment, including NetDoc:
 
