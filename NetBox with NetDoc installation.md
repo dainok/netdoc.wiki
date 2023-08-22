@@ -101,7 +101,6 @@ PLUGINS_CONFIG = {
         'NTC_TEMPLATES_DIR': '/opt/ntc-templates/ntc_templates/templates',
         # 'NORNIR_LOG': f'{settings.BASE_DIR}/nornir.log',
         # 'NORNIR_TIMEOUT': 300,
-        # 'NORNIR_SKIP_LIST': [],
         # 'RAISE_ON_CDP_FAIL': True,
         # 'RAISE_ON_LLDP_FAIL': True,
         # 'ROLE_MAP': {},
@@ -124,7 +123,6 @@ Optionally, you can:
 * Increase how many logs are ingester per time (`MAX_INGESTED_LOGS`).
 * Change where nornir store logs (`NORNIR_LOG`).
 * Increase nornir timeout (`NORNIR_TIMEOUT`).
-* Define wich command should be skipped (`NORNIR_SKIP_LIST`).
 * Skip exception on CDP discovery (`RAISE_ON_CDP_FAIL`).
 * Skip exception on LLDP discovery (`RAISE_ON_LLDP_FAIL`).
 * Custom role-icon mapping (e.g. `ROLE_MAP: {'custom-role-slug': 'router'}`).

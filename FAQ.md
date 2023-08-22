@@ -55,7 +55,7 @@ The interface mode is processed by `normalize_interface_mode()`. To address this
 An exception occurred: IntegrityError: Multiple neighbors on SWITCH5:GigabitEthernet0/3 (gi0/3) or VIOS4:GigabitEthernet0/0 (gi0/0)
 ~~~
 
-Based on CDP and LLDP information, multiple neighbors are detected on a single interface. NetDoc may encounter situations where it identifies more than one neighbor connected to a wire. By default, NetDoc raises an exception in such cases. To bypass the exception, set both `RAISE_ON_CDP_FAIL` and `RAISE_ON_LLDP_FAIL` to False. Alternatively, you can add CDP and/or LLDP commands to the `NORNIR_SKIP_LIST`.
+Based on CDP and LLDP information, multiple neighbors are detected on a single interface. NetDoc may encounter situations where it identifies more than one neighbor connected to a wire. By default, NetDoc raises an exception in such cases. To bypass the exception, set both `RAISE_ON_CDP_FAIL` and `RAISE_ON_LLDP_FAIL` to False. Alternatively, you can skip CDP and/or LLDP commands while starting a discovery Job.
 
 ## Parsing errors
 
@@ -78,25 +78,14 @@ It means that the Django RQ job has surpassed the timeout value specified in the
 RQ_DEFAULT_TIMEOUT = 600
 ~~~
 
-Alternatively, use configure `NORNIR_SKIP_LIST` described below.
+Alternatively, skip commands as described below.
 
 ## How to skip discovery commands
 
-In large environments, ingesting routes, ARP tables, and MAC address tables can be time-consuming. To skip specific discovery commands, edit your `configuration.py` and add the commands you want to skip:
+In large environments, ingesting routes, ARP tables, and MAC address tables can be time-consuming. To skip specific discovery commands, use discovery scripts (`Other` -> `Scripts` -> `NetDoc`) and:
 
-~~~
-PLUGINS_CONFIG = {
-    'netdoc': {
-        'NORNIR_SKIP_LIST': [
-          r'^show ip route', # Skip all commands starting with "show ip route"
-          r'^show ip arp', # Skip all commmands starting with "show ip arp"
-          r'^show mac', # Skip all commands starting with "show mac"
-        ]
-    }
-}
-~~~
-
-Please note that the `NORNIR_SKIP_LIST` parameter is a list of regular expressions (RegEx).
+* add keywords separated by commas as filter (e.g. "mac,route,arp");
+* set `Filter exclude` to exclude commands matching the filter (deny list).
 
 ## 404 errors while loading network diagram
 

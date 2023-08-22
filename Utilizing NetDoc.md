@@ -21,6 +21,8 @@ Once you have configured at least one credential, you can initiate the discovery
 * Mode: select the mode (type) of the discoverables. The discovery process is controlled by the respective [modes](https://github.com/dainok/netdoc/tree/master/netdoc/discoverers "NetDoc discoverers").
 * Site: select the site to be associated with the discoverables.
 * IP addresses: add the IP addresses to be discovered.
+* Filters: set the commands to include or exclude (e.g. "arp,mac,route").
+* Filter type: set to exclude commands matching the filters (exclude) or to include commands matching the filter only (include).
 * Schedule at: set the date if you want to schedule the discovery or leave it empty to run immediately.
 * Recurs every: leave it empty.
 * Commit changes: set it to `False` for a dry run.
@@ -38,7 +40,6 @@ The behavior of the discovery and ingestion phases is determined by the paramete
 * `NTC_TEMPLATES_DIR`: defines the path where NTC templates are installed (e.g., `/opt/ntc-templates/ntc_templates/templates`).
 * `NORNIR_LOG`: specifies the location where the nornir.log file is saved (default is the NetBox directory, e.g., `/opt/netbox/netbox/nornir.log`).
 * `NORNIR_TIMEOUT`: specifies the maximum time in seconds to wait for each discovery (default is `300`).
-* `NORNIR_SKIP_LIST`: provides a list of regular expressions (RegEx) used to match the commands that should be skipped during the discovery phase (default is empty).
 * `RAISE_ON_CDP_FAIL`: determines whether an exception should be raised when managing CDP output (default is `True`).
 * `RAISE_ON_LLDP_FAIL`: determines whether an exception should be raised when managing LLDP output (default is `True`).
 
