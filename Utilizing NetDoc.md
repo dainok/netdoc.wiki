@@ -21,7 +21,7 @@ Once you have configured at least one credential, you can initiate the discovery
 * Mode: select the mode (type) of the discoverables. The discovery process is controlled by the respective [modes](https://github.com/dainok/netdoc/tree/master/netdoc/discoverers "NetDoc discoverers").
 * Site: select the site to be associated with the discoverables.
 * IP addresses: add the IP addresses to be discovered.
-* Filters: set the commands to include or exclude (e.g. "arp,mac,route").
+* Filters: set the commands to include or exclude (e.g. "bgp,arp,mac,route").
 * Filter type: set to exclude commands matching the filters (exclude) or to include commands matching the filter only (include).
 * Schedule at: set the date if you want to schedule the discovery or leave it empty to run immediately.
 * Recurs every: leave it empty.
