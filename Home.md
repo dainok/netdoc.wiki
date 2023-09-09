@@ -1,4 +1,4 @@
-NetDoc is an automatic network documentation plugin for [NetBox](https://github.com/netbox-community/netbox "NetBox"). NetDoc aims to discover a partially known network populating netbox and drawing L2 and L3 diagrams.
+NetDoc is an automatic network documentation plugin for [NetBox 3.5](https://github.com/netbox-community/netbox "NetBox"). NetDoc aims to discover a partially known network populating netbox and drawing L2 and L3 diagrams.
 
 NetDoc would be the industrialized, open-source tool available to the public to discover multi-vendor networks.
 
@@ -36,7 +36,17 @@ The upcoming NetDoc releases will bring about significant changes to the way net
 
 ## Supported devices
 
-Currently, Cisco IOS, Cisco NXOS, Cisco XR, HPE Comware, and Linux devices are supported. Others can be added if they provide a CLI/API method to get device informations.
+Currently, the following devices are supported:
+
+* Cisco IOS (via SSH and telnet)
+* Cisco NXOS (via SSH)
+* Cisxo XR (via SSH)
+* HPE Comware (via SSH)
+* HPE Procurve (via SSH)
+* Palo Alto Netowrks PAN-OS (via XML API)
+* VMware vSphere (via pyVmomi)
+
+Others can be added if they provide a CLI/API method to get device informations.
 
 ## How to Use NetDoc
 

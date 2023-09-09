@@ -18,7 +18,7 @@ sudo useradd -M -U -d /opt/netbox netbox
 Download the NetBox sources from GitHub and adjust the permissions:
 
 ~~~
-sudo git clone -b v3.4.10 https://github.com/netbox-community/netbox /opt/netbox
+sudo git clone -b v3.5.8 https://github.com/netbox-community/netbox /opt/netbox
 sudo chown netbox:netbox /opt/netbox/ -R
 sudo find /opt/netbox/ -type d -exec chmod a+xr {} \;
 ~~~
