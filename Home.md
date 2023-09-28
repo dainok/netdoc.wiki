@@ -103,4 +103,4 @@ The following are the L2 and L3 diagrams exported in Draw.io:
 
 ## Request for Help
 
-If you require assistance, please [open an issue on GitHub](https://github.com/dainok/netdoc/issues "FWAdmin issues") and consider [sponsoring the project](https://github.com/sponsors/dainok "Become a sponsor to Andrea Dainese").
+If you require assistance, please [open an issue on GitHub](https://github.com/dainok/netdoc/issues "NetDoc issues") and consider [sponsoring the project](https://www.patreon.com/adainese "Become a sponsor to Andrea Dainese").
