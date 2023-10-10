@@ -105,7 +105,6 @@ Jul 25 16:47:19 netbox python3[2334]: ImportError: cannot import name 'use_conne
 
 Install RQ 1.13.0: `pip install rq==1.13.0` and eventually update `local_requirements.txt`.
 
-
 ## NetDoc is not parsing/ingesting data
 
 NetDoc is based on a lot of components: Nornir and Netmiko (connection), NTC Templates (parsing), NetDoc (data normalization and ingestion). To debug go through the following steps:
