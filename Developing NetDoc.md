@@ -82,7 +82,8 @@ If everything is functioning correctly, you can proceed to commit your code and 
 
 In order to support new devices, the following steps should be taken:
 
-* Incorporate the new discovery mode into the [DiscoveryModeChoices](https://github.com/dainok/netdoc/blob/master/netdoc/models.py#L63 "DiscoveryModeChoices class on models.py") class and modify the [Credential](https://github.com/dainok/netdoc/blob/master/netdoc/models.py#L154 "Credential class on models.py") class accordingly in the [models.py](https://github.com/dainok/netdoc/blob/master/netdoc/models.py "models.py") file.
+* Incorporate the new discovery mode into the [DiscoveryModeChoices](https://github.com/dainok/netdoc/blob/master/netdoc/dictionaries.py "DiscoveryModeChoices class on dictionaries.py") class in the [dictionaries.py](https://github.com/dainok/netdoc/blob/master/netdoc/dictionaries.py "dictionaries.py") file
+* Eventually modify the [Credential](https://github.com/dainok/netdoc/blob/master/netdoc/models.py "Credential class on models.py") class accordingly in the [models.py](https://github.com/dainok/netdoc/blob/master/netdoc/models.py "models.py") file.
 * Eventually make adjustments to [nornir_inventory.py](https://github.com/dainok/netdoc/blob/master/netdoc/nornir_inventory.py "nornir_inventory.py") to enable the passing of attributes from NetDoc inventory to Nornir.
 * Integrate the new discovery script into the discoverers module. Thoroughly test and debug the discovery script using [scripts/discovery_immediate.py](https://github.com/dainok/netdoc/blob/master/scripts/discovery_immediate.py "discovery_immediate.py script").
 * Include the new ingestor scripts within the [ingestors](https://github.com/dainok/netdoc/tree/master/netdoc/ingestors "Ingestors") module.
