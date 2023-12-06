@@ -46,12 +46,15 @@ Currently, the following devices are supported:
 * Cisco IOS (via SSH and telnet)
 * Cisco NXOS (via SSH)
 * Cisxo XR (via SSH)
+* HPE Aruba OSCX (via SSH)
 * HPE Comware (via SSH)
-* HPE Procurve (via SSH)
+* HPE Procurve (via SSH and telnet)
+* Huawei VRP (via SSH) (under development)
+* Linux (via SSH)
 * Palo Alto Netowrks PAN-OS (via XML API)
 * VMware vSphere (via pyVmomi)
 
-Others can be added if they provide a CLI/API method to get device informations.
+See [the complete list of discoverers](https://github.com/dainok/netdoc/tree/master/netdoc/discoverers "NetDoc discoverers"). Others can be added if they provide a CLI/API method to get device informations.
 
 ## How to Use NetDoc
 
