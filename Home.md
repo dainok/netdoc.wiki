@@ -49,7 +49,7 @@ Currently, the following devices are supported:
 * HPE Aruba OSCX (via SSH)
 * HPE Comware (via SSH)
 * HPE Procurve (via SSH and telnet)
-* Huawei VRP (via SSH) (under development)
+* Huawei VRP (via SSH)
 * Linux (via SSH)
 * Palo Alto Netowrks PAN-OS (via XML API)
 * VMware vSphere (via pyVmomi)
