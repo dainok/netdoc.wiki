@@ -115,10 +115,10 @@ Make sure to:
 * Set a strong password for PostgreSQL.
 * Use a random secret key (use `/opt/netbox/netbox/generate_secret_key.py` to generate a key).
 * Secure the Redis configuration.
-* Set `NTC_TEMPLATES_DIR` pointing NTC templates.
 
 Optionally, you can:
 
+* Use a custom path for parding templates (`NTC_TEMPLATES_DIR`). By default templates embedded within NetDoc will be used.
 * Limit the allowed hosts.
 * Increase how many logs are ingester per time (`MAX_INGESTED_LOGS`).
 * Change where nornir store logs (`NORNIR_LOG`).
