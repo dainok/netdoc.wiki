@@ -43,6 +43,7 @@ The upcoming NetDoc releases will bring about significant changes to the way net
 
 Currently, the following devices are supported:
 
+* Allied Telesis AW+
 * Cisco IOS (via SSH and telnet)
 * Cisco NXOS (via SSH)
 * Cisxo XR (via SSH)
