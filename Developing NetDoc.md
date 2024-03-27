@@ -89,7 +89,7 @@ In order to support new devices, the following steps should be taken:
 * Include the new ingestor scripts within the [ingestors](https://github.com/dainok/netdoc/tree/master/netdoc/ingestors "Ingestors") module.
 * Develop a new [testing scenario](https://github.com/dainok/netdoc/tree/master/netdoc/tests "Testing scenarios").
 
-For further guidance and as an example, please refer to [this pull request](https://github.com/dainok/netdoc/pull/34/files "Integrate vSphere PR").
+For further guidance and as an example, please refer to [this pull request](https://github.com/dainok/netdoc/pull/122/files "Integrate Allied Telesis AW+ PR").
 
 ## Adding stencils for diagrams
 
